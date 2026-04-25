@@ -1,0 +1,50 @@
+.schedule-day { margin-bottom: 20px; }
+
+.day-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.schedule-slot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  transition: background 0.15s;
+}
+
+.schedule-slot:hover { background: #f8fafc; }
+
+.slot-bar {
+  width: 4px;
+  height: 36px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.slot-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 90px;
+}
+
+.slot-info { flex: 1; }
+.slot-doctor { font-size: 13px; font-weight: 500; }
+.slot-spec   { font-size: 11px; color: var(--muted); }
+
+.schedule-summary {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 2.2;
+}
+
+.schedule-summary strong { color: var(--text); }
