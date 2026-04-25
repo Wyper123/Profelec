@@ -1,98 +1,80 @@
 import { useState } from "react";
+import { patients as initialPatients } from "../data/mockData";
+import PatientModal from "../components/PatientModal";
 
-function Profile({ user, setUser }) {
-  const [name, setName] = useState(user.name);
-  const [email, setEmail] = useState(user.email || "");
-  const [role, setRole] = useState(user.role);
-  const [saved, setSaved] = useState(false);
+function Patients() {
+  const [patients, setPatients] = useState(initialPatients);
+  const [modalOpen, setModalOpen] = useState(false);
 
-  const roles = ["Admin", "Doctor", "Nurse", "Reception"];
-
-  const handleSave = (e) => {
-    e.preventDefault();
-    const initials = name
-      .split(" ")
-      .map((n) => n.charAt(0))
-      .join("")
-      .toUpperCase()
-      .slice(0, 2) || "AD";
-
-    setUser({
-      ...user,
-      name,
-      email,
-      role,
-      initials,
-    });
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
+  const handleRegister = (newPatient) => {
+    setPatients((prev) => [newPatient, ...prev]);
   };
 
   return (
     <div className="page-enter">
-      <div className="page-header" style={{ maxWidth: 600, margin: "0 auto 24px auto" }}>
+      <div className="page-header">
         <div>
-          <div className="page-title">Profile Configuration</div>
-          <div className="page-sub">Edit your account details</div>
-        </div>
-      </div>
-
-      <div style={{ maxWidth: 600, margin: "0 auto" }}>
-        <div className="card">
-          <div className="card-header">
-            <div className="card-title">Profile Information</div>
+          <div className="page-title">Patients</div>
+          <div className="page-sub">
+            {patients.length} registered · {patients.filter(p => p.statusLabel === "Active").length} active
           </div>
-          <form onSubmit={handleSave}>
-            <div className="form-group">
-              <label className="form-label">Full Name</label>
-              <input
-                className="form-input"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your full name"
-              />
-            </div>
-            <div className="form-group">
-              <label className="form-label">Email Address</label>
-              <input
-                className="form-input"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@medicare.ph"
-              />
-            </div>
-            <div className="form-group">
-              <label className="form-label">Role</label>
-              <select
-                className="form-select"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-              >
-                {roles.map((r) => (
-                  <option key={r} value={r}>
-                    {r}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {saved && (
-              <div style={{ color: "var(--emerald)", fontSize: 13, marginBottom: 12, textAlign: "center" }}>
-                ✓ Profile updated successfully
-              </div>
-            )}
-
-            <div className="modal-actions" style={{ marginTop: 12 }}>
-              <button type="submit" className="btn btn-primary">
-                Save Changes
-              </button>
-            </div>
-          </form>
         </div>
+        <button className="btn btn-primary" onClick={() => setModalOpen(true)}>
+          + Register Patient
+        </button>
       </div>
+
+      <div className="card">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Age</th>
+              <th>Blood Type</th>
+              <th>Last Visit</th>
+              <th>Doctor</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {patients.map((p) => (
+              <tr key={p.id}>
+                <td>
+                  <div className="patient-cell">
+                    <div className="p-avatar" style={{ background: p.color }}>{p.initials}</div>
+                    <div>
+                      <div className="p-name">{p.name}</div>
+                      <div className="p-id">{p.id}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>{p.age}</td>
+                <td>{p.blood}</td>
+                <td>{p.lastVisit}</td>
+                <td>{p.doctor}</td>
+                <td>
+                  <span className={`badge ${p.status}`}>{p.statusLabel}</span>
+                </td>
+              </tr>
+            ))}
+            {patients.length === 0 && (
+              <tr>
+                <td colSpan={6} style={{ textAlign: "center", padding: "40px", color: "var(--muted)" }}>
+                  No patients registered yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <PatientModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        onRegister={handleRegister}
+      />
     </div>
   );
 }
 
-export default Profile;
+export default Patients;
